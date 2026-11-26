@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100 Everyday Recipes — Digital Cookbook | Bright Compass LLC</title>
+<meta name="description" content="100 Everyday Recipes for Home Cooks — learn to cook simple, delicious meals from scratch. Digital cookbook (PDF), USD 29, instant download. By Bright Compass LLC.">
+<style>
+  :root{--ink:#1a2721;--body:#3a4a40;--muted:#6b7c72;--line:#e2e8e3;--soft:#f5f8f5;--accent:#2a7d4b;--accent-dark:#1f6038;--accent-light:#e8f4ed;--warm:#faf6ef;--white:#ffffff}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;color:var(--body);line-height:1.65;font-size:16px;background:var(--white)}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  .tc{text-align:center}
+
+  header{border-bottom:1px solid var(--line);background:rgba(255,255,255,.97);backdrop-filter:blur(10px);position:sticky;top:0;z-index:100}
+  .nav{display:flex;justify-content:space-between;align-items:center;height:58px}
+  .logo{font-weight:800;color:var(--ink);text-decoration:none;font-size:17px;letter-spacing:-.03em}
+  .logo i{color:var(--accent);font-style:normal}
+  nav ul{list-style:none;display:flex;gap:26px;align-items:center}
+  nav ul a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;transition:color .15s}
+  nav ul a:hover{color:var(--ink)}
+  .cta-sm{background:var(--accent);color:var(--white)!important;padding:7px 16px;border-radius:6px;font-weight:600}
+  .cta-sm:hover{background:var(--accent-dark);text-decoration:none!important}
+  .hamburger{display:none;background:none;border:none;cursor:pointer;padding:6px}
+  @media(max-width:768px){
+    nav ul{display:none;position:absolute;top:58px;left:0;right:0;background:var(--white);flex-direction:column;padding:20px 24px;gap:14px;border-bottom:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.08)}
+    nav ul.show{display:flex}
+    .hamburger{display:block}
+  }
+
+  .btn{display:inline-block;background:var(--accent);color:var(--white);text-decoration:none!important;font-weight:600;padding:14px 30px;border-radius:8px;border:0;font-size:16px;cursor:pointer;transition:all .2s;text-align:center}
+  .btn:hover{background:var(--accent-dark);transform:translateY(-1px);box-shadow:0 4px 12px rgba(42,125,75,.25)}
+  .btn-ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent);padding:13px 29px}
+  .btn-ghost:hover{background:var(--accent-light);transform:translateY(-1px);box-shadow:none}
+  .btn-lg{padding:16px 36px;font-size:17px;border-radius:10px}
+
+  .hero{background:linear-gradient(168deg,#f7faf7 0%,var(--warm) 100%);padding:76px 0 84px;overflow:hidden}
+  .hero-row{display:grid;grid-template-columns:1.15fr 1fr;gap:60px;align-items:center}
+  @media(max-width:860px){.hero-row{grid-template-columns:1fr;text-align:center}}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-light);padding:5px 14px;border-radius:20px;margin-bottom:20px;text-transform:uppercase;letter-spacing:.04em}
+  h1{font-size:clamp(30px,4.8vw,48px);line-height:1.08;color:var(--ink);margin-bottom:18px;letter-spacing:-.03em;font-weight:800}
+  .hero .desc{font-size:18px;color:var(--muted);margin-bottom:28px;max-width:500px;line-height:1.65}
+  @media(max-width:860px){.hero .desc{margin:0 auto 28px}}
+  .hero-price{font-size:34px;font-weight:800;color:var(--ink);margin-bottom:6px}
+  .hero-price small{font-size:14px;font-weight:500;color:var(--muted)}
+  .hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 24px}
+  @media(max-width:860px){.hero-btns{justify-content:center}}
+  .badges{display:flex;gap:22px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+  .badges span{display:flex;align-items:center;gap:5px}
+  @media(max-width:860px){.badges{justify-content:center}}
+
+  .book-scene{display:flex;justify-content:center;perspective:1000px}
+  .book{width:270px;aspect-ratio:3/4;border-radius:4px 14px 14px 4px;background:linear-gradient(150deg,#43b06e 0%,#1f7a42 45%,#135430 100%);color:#fff;padding:30px 24px;display:flex;flex-direction:column;justify-content:space-between;position:relative;box-shadow:-5px 0 0 #0d3a1e,0 28px 56px rgba(15,58,30,.3),0 6px 14px rgba(0,0,0,.1);transform:rotateY(-6deg);transition:transform .5s}
+  .book:hover{transform:rotateY(0)}
+  .book::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:linear-gradient(90deg,rgba(0,0,0,.22),transparent);border-radius:4px 0 0 4px}
+  .book-leaf{position:absolute;right:18px;top:16px;opacity:.1}
+  .book .num{font-size:68px;font-weight:900;line-height:1;letter-spacing:-.05em}
+  .book .ttl{font-size:19px;font-weight:700;line-height:1.2;margin-top:6px}
+  .book .aut{border-top:1px solid rgba(255,255,255,.3);padding-top:12px;font-size:11px;text-transform:uppercase;letter-spacing:.1em;opacity:.8;display:flex;justify-content:space-between;align-items:flex-end}
+  .book .fmt{text-align:right;font-size:10px;opacity:.6;line-height:1.3}
+
+  .proof{border-bottom:1px solid var(--line);padding:28px 0}
+  .proof-row{display:flex;justify-content:center;gap:36px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+  .proof-row strong{color:var(--ink)}
+
+  section{padding:76px 0}
+  h2{font-size:clamp(22px,3.2vw,30px);font-weight:800;color:var(--ink);letter-spacing:-.02em;margin-bottom:8px}
+  .sub{color:var(--muted);margin-bottom:40px;max-width:560px;font-size:17px}
+  .label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);margin-bottom:14px}
+
+  .ch-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+  @media(max-width:860px){.ch-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+  .ch{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:24px 16px;text-align:center;transition:all .2s}
+  .ch:hover{border-color:var(--accent);box-shadow:0 6px 20px rgba(42,125,75,.08);transform:translateY(-2px)}
+  .ch-ico{width:48px;height:48px;border-radius:50%;background:var(--accent-light);display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
+  .ch .n{font-size:30px;font-weight:800;color:var(--accent);line-height:1}
+  .ch .r{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+  .ch h3{font-size:14px;font-weight:600;color:var(--ink)}
+
+  .feat-sec{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  @media(max-width:860px){.feat-grid{grid-template-columns:1fr}}
+  .feat{display:flex;gap:14px}
+  .feat-ic{width:42px;height:42px;border-radius:10px;background:var(--accent-light);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .feat h3{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:3px}
+  .feat p{font-size:14px;color:var(--muted)}
+
+  .ben-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  @media(max-width:720px){.ben-grid{grid-template-columns:1fr}}
+  .ben{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:26px 24px;display:flex;gap:16px;align-items:flex-start;transition:all .2s}
+  .ben:hover{border-color:var(--accent);box-shadow:0 4px 16px rgba(42,125,75,.06)}
+  .ben-ic{width:44px;height:44px;border-radius:50%;background:var(--accent-light);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .ben h3{font-size:16px;font-weight:700;color:var(--ink);margin-bottom:4px}
+  .ben p{font-size:14px;color:var(--muted);line-height:1.6}
+
+  .prev-sec{background:var(--warm)}
+  .prev-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+  @media(max-width:860px){.prev-grid{grid-template-columns:1fr}}
+  .rcard{background:var(--white);border-radius:16px;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.07)}
+  .rcard-img{height:190px;background:linear-gradient(135deg,#c5e4d0,#7cbb94,#4a9e6a);display:flex;align-items:center;justify-content:center;position:relative}
+  .rcard-img .tag{position:absolute;top:12px;left:12px;background:var(--accent);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:16px}
+  .rcard-body{padding:22px 24px}
+  .rcard-body h3{font-size:18px;font-weight:700;color:var(--ink);margin-bottom:8px}
+  .rcard-meta{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-bottom:10px;flex-wrap:wrap}
+  .rcard-meta span{display:flex;align-items:center;gap:4px}
+  .rcard-desc{font-size:14px;color:var(--muted);margin-bottom:12px;line-height:1.6}
+  .tags{display:flex;gap:6px;flex-wrap:wrap}
+  .tags span{font-size:11px;background:var(--accent-light);color:var(--accent);padding:3px 9px;border-radius:12px;font-weight:600}
+  .inc-list{list-style:none}
+  .inc-list li{padding:9px 0 9px 30px;position:relative;font-size:15px;border-bottom:1px solid var(--line)}
+  .inc-list li:last-child{border:0}
+  .inc-list li::before{content:"✓";position:absolute;left:2px;color:var(--accent);font-weight:700}
+
+  .sp-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px}
+  .sp{background:var(--soft);border-radius:10px;padding:18px;text-align:center}
+  .sp-l{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:600;margin-bottom:3px}
+  .sp-v{font-size:15px;font-weight:700;color:var(--ink)}
+
+  .st-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:st}
+  @media(max-width:720px){.st-grid{grid-template-columns:1fr}}
+  .st{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:28px 24px;position:relative}
+  .st::before{counter-increment:st;content:counter(st);display:flex;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;align-items:center;justify-content:center;font-weight:700;font-size:15px;margin-bottom:14px}
+  .st h4{font-size:16px;font-weight:700;color:var(--ink);margin-bottom:6px}
+  .st p{font-size:14px;color:var(--muted)}
+
+  .buy-sec{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .buy-box{max-width:460px;margin:0 auto;background:var(--white);border:2px solid var(--line);border-radius:18px;padding:40px 36px;text-align:center;transition:border-color .2s}
+  .buy-box:hover{border-color:var(--accent)}
+  .buy-price{font-size:52px;font-weight:800;color:var(--ink);line-height:1}
+  .buy-price small{font-size:16px;font-weight:500;color:var(--muted)}
+  .buy-note{font-size:14px;color:var(--muted);margin:6px 0 22px}
+  .buy-list{list-style:none;text-align:left;margin-bottom:24px}
+  .buy-list li{padding:9px 0 9px 30px;position:relative;font-size:15px;border-bottom:1px solid var(--line)}
+  .buy-list li:last-child{border:0}
+  .buy-list li::before{content:"✓";position:absolute;left:4px;color:var(--accent);font-weight:700}
+  .buy-btn{width:100%;padding:17px;font-size:17px;border-radius:10px}
+  .buy-fine{font-size:12px;color:var(--muted);margin-top:16px;line-height:1.6}
+  .gar{display:flex;align-items:center;gap:14px;background:var(--accent-light);border-radius:12px;padding:18px 20px;margin-top:22px;text-align:left}
+  .gar-ic{width:44px;height:44px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .gar h4{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:2px}
+  .gar p{font-size:13px;color:var(--muted)}
+
+  .faq-wrap{max-width:720px;margin:0 auto}
+  details{border-bottom:1px solid var(--line);padding:18px 0}
+  summary{font-weight:600;cursor:pointer;font-size:15px;color:var(--ink);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:18px;color:var(--muted);font-weight:400;flex-shrink:0;width:20px;text-align:center}
+  details[open] summary::after{content:"−"}
+  details p{margin:10px 0 0;color:var(--muted);font-size:14px;line-height:1.65}
+
+  .cnt-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:44px}
+  @media(max-width:860px){.cnt-grid{grid-template-columns:1fr}}
+  .cnt-info p{font-size:15px;margin-bottom:12px;color:var(--body)}
+  form label{display:block;font-size:12px;font-weight:600;margin:14px 0 5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  form input,form textarea,form select{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:14px;background:var(--white);transition:border-color .2s}
+  form input:focus,form textarea:focus,form select:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--accent-light)}
+  form textarea{min-height:100px;resize:vertical}
+  form .btn{margin-top:14px;width:100%}
+
+  footer{background:var(--ink);color:#a8b8ae;padding:48px 0 24px;font-size:13px}
+  footer a{color:#cddad2;text-decoration:none}
+  footer a:hover{color:#fff;text-decoration:underline}
+  .ft-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
+  @media(max-width:720px){.ft-grid{grid-template-columns:1fr}}
+  footer h5{color:#fff;margin-bottom:12px;font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+  footer ul{list-style:none}
+  footer li{margin-bottom:7px}
+  .copy{border-top:1px solid #2d3e33;margin-top:32px;padding-top:16px;color:#6e8275;font-size:12px}
+
+  .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;align-items:center;justify-content:center;padding:24px;overflow-y:auto}
+  .modal-overlay.active{display:flex}
+  .modal{background:var(--white);border-radius:16px;max-width:680px;width:100%;max-height:85vh;overflow-y:auto;padding:40px 36px;position:relative;box-shadow:0 24px 64px rgba(0,0,0,.2)}
+  .modal-close{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;border:none;background:var(--soft);cursor:pointer;font-size:20px;display:flex;align-items:center;justify-content:center;color:var(--muted);transition:background .15s}
+  .modal-close:hover{background:var(--line);color:var(--ink)}
+  .modal h2{font-size:22px;font-weight:800;color:var(--ink);margin-bottom:4px}
+  .modal .eff{font-size:12px;color:var(--muted);margin-bottom:18px}
+  .modal h3{font-size:15px;font-weight:700;color:var(--ink);margin:20px 0 6px}
+  .modal p,.modal li{font-size:14px;color:var(--body);line-height:1.7;margin-bottom:8px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">Bright<i>Compass</i></a>
+    <button class="hamburger" onclick="document.querySelector('nav ul').classList.toggle('show')" aria-label="Menu">
+      <svg width="20" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="0" y1="2" x2="20" y2="2"/><line x1="0" y1="8" x2="20" y2="8"/><line x1="0" y1="14" x2="20" y2="14"/></svg>
+    </button>
+    <nav><ul>
+      <li><a href="#inside">What's Inside</a></li>
+      <li><a href="#benefits">Why This Book</a></li>
+      <li><a href="#preview">Preview</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#buy" class="cta-sm">Get the Book — $29</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap hero-row">
+    <div>
+      <div class="pill">📖 Digital Cookbook · PDF · Instant Download</div>
+      <h1>Learn to cook 100 meals from scratch.</h1>
+      <p class="desc">A step-by-step cookbook for anyone who wants to stop relying on takeout and actually learn how to make real, delicious food at home — even if you're starting from zero.</p>
+      <div class="hero-price">$29 <small>USD · One-time payment</small></div>
+      <div class="hero-btns">
+        <a class="btn btn-lg" href="#buy">Get Your Copy</a>
+        <a class="btn btn-ghost" href="#preview">Preview a Recipe</a>
+      </div>
+      <div class="badges">
+        <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg> Secure checkout via Stripe</span>
+        <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4z"/></svg> Instant email delivery</span>
+        <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> 14-day money-back guarantee</span>
+      </div>
+    </div>
+    <div class="book-scene">
+      <div class="book">
+        <svg class="book-leaf" width="100" height="100" viewBox="0 0 100 100"><path d="M50 10C30 30 15 55 20 80c20-5 45-20 65-40C70 25 55 12 50 10z" stroke="#fff" stroke-width="1.5" fill="none"/><path d="M50 10c0 25-5 45-15 60" stroke="#fff" stroke-width="1" fill="none"/></svg>
+        <div class="book-top">
+          <div class="num">100</div>
+          <div class="ttl">Everyday Recipes<br>for Home Cooks</div>
+        </div>
+        <div class="aut">
+          <span>Bright Compass</span>
+          <span class="fmt">Digital Edition<br>PDF Format</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="proof">
+  <div class="wrap proof-row">
+    <span><strong>100</strong> recipes in 5 chapters</span>
+    <span><strong>180+</strong> pages</span>
+    <span><strong>Beginner-friendly</strong> instructions</span>
+    <span><strong>14-day</strong> money-back guarantee</span>
+  </div>
+</div>
+
+<section id="inside">
+  <div class="wrap tc">
+    <div class="label">What's Inside</div>
+    <h2>Five chapters. One hundred recipes.</h2>
+    <p class="sub" style="margin:0 auto 40px">From quick breakfasts to impressive desserts — each recipe teaches you a technique while keeping things simple and practical.</p>
+    <div class="ch-grid">
+      <div class="ch">
+        <div class="ch-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><circle cx="8" cy="14" r="1.5" fill="var(--accent-light)" stroke="var(--accent)"/><circle cx="16" cy="14" r="1.5" fill="var(--accent-light)" stroke="var(--accent)"/></svg></div>
+        <div class="n">20</div><div class="r">recipes</div>
+        <h3>Breakfasts &amp; Smoothies</h3>
+      </div>
+      <div class="ch">
+        <div class="ch-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M12 3C7 8 4 12 4 16a8 8 0 0016 0c0-4-3-8-8-13z"/><path d="M12 20v-6"/></svg></div>
+        <div class="n">25</div><div class="r">recipes</div>
+        <h3>Lunches &amp; Salads</h3>
+      </div>
+      <div class="ch">
+        <div class="ch-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M3 17h18"/><path d="M5 17c0-5 3-9 7-9s7 4 7 9"/><path d="M12 4v4"/></svg></div>
+        <div class="n">25</div><div class="r">recipes</div>
+        <h3>Dinners</h3>
+      </div>
+      <div class="ch">
+        <div class="ch-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><rect x="5" y="9" width="14" height="10" rx="2"/><path d="M9 9V7a3 3 0 016 0v2"/></svg></div>
+        <div class="n">15</div><div class="r">recipes</div>
+        <h3>Snacks &amp; Sides</h3>
+      </div>
+      <div class="ch">
+        <div class="ch-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M12 3c-3 0-5 2.5-5 5.5S9 14 12 17c3-3 5-5 5-8.5S15 3 12 3z"/><path d="M12 17v4"/><path d="M9 21h6"/></svg></div>
+        <div class="n">15</div><div class="r">recipes</div>
+        <h3>Desserts</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="feat-sec">
+  <div class="wrap">
+    <div class="label">What You Get</div>
+    <h2>More than just a recipe list.</h2>
+    <p class="sub">Every page is designed to teach you something new and make you more confident in the kitchen.</p>
+    <div class="feat-grid">
+      <div class="feat">
+        <div class="feat-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+        <div><h3>Step-by-Step Instructions</h3><p>Clear, numbered steps for every recipe — beginner-friendly, no culinary jargon.</p></div>
+      </div>
+      <div class="feat">
+        <div class="feat-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h8"/></svg></div>
+        <div><h3>Weekly Shopping Lists</h3><p>Print-ready templates so you plan your week and buy only what you need.</p></div>
+      </div>
+      <div class="feat">
+        <div class="feat-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg></div>
+        <div><h3>Cooking Tips &amp; Techniques</h3><p>Each recipe explains the "why" behind the steps, so you learn as you cook.</p></div>
+      </div>
+      <div class="feat">
+        <div class="feat-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+        <div><h3>Quick &amp; Practical</h3><p>Most recipes take 30 minutes or less — designed for real life, not a cooking show.</p></div>
+      </div>
+      <div class="feat">
+        <div class="feat-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg></div>
+        <div><h3>Pantry Staples Guide</h3><p>A reference list of essential ingredients to always have on hand, so you're never stuck.</p></div>
+      </div>
+      <div class="feat">
+        <div class="feat-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg></div>
+        <div><h3>Free Lifetime Updates</h3><p>Corrections and new additions sent to your email at no extra cost, forever.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="benefits">
+  <div class="wrap">
+    <div class="label tc">Why This Book</div>
+    <h2 class="tc">Built to teach you, not to impress you.</h2>
+    <p class="sub tc" style="margin:0 auto 44px">This isn't a coffee-table cookbook full of fancy plating and hard-to-find ingredients. It's a practical guide that teaches you to cook real meals, step by step, with things you already have at home.</p>
+    <div class="ben-grid">
+      <div class="ben">
+        <div class="ben-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg></div>
+        <div>
+          <h3>Learn real cooking skills</h3>
+          <p>Each recipe introduces techniques you'll reuse — from searing and sautéing to building sauces and balancing flavors. By the end of the book, you'll cook without needing to follow a recipe.</p>
+        </div>
+      </div>
+      <div class="ben">
+        <div class="ben-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+        <div>
+          <h3>Save time every week</h3>
+          <p>Stop scrolling for dinner ideas. With 100 organized recipes and weekly shopping lists, you'll spend less time planning and more time actually cooking (and eating).</p>
+        </div>
+      </div>
+      <div class="ben">
+        <div class="ben-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M20 12V8H6a2 2 0 01-2-2c0-1.1.9-2 2-2h12v4"/><path d="M4 6v12c0 1.1.9 2 2 2h14v-4"/><path d="M18 12a2 2 0 000 4h4v-4z"/></svg></div>
+        <div>
+          <h3>Save money on takeout</h3>
+          <p>Once you can cook a solid dinner in 30 minutes, ordering out stops being the default. The pantry guide and shopping templates keep grocery trips efficient and affordable.</p>
+        </div>
+      </div>
+      <div class="ben">
+        <div class="ben-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
+        <div>
+          <h3>Cook for anyone with confidence</h3>
+          <p>Dinner for one, lunch for the kids, or a full meal for friends — the variety across 5 chapters means you'll always have something to make, no matter the occasion.</p>
+        </div>
+      </div>
+      <div class="ben">
+        <div class="ben-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M12 3C7 8 4 12 4 16a8 8 0 0016 0c0-4-3-8-8-13z"/></svg></div>
+        <div>
+          <h3>Use ingredients you already have</h3>
+          <p>No truffle oil, no high-end spices, no specialty stores. Every recipe is built around common, affordable ingredients you can find at any supermarket.</p>
+        </div>
+      </div>
+      <div class="ben">
+        <div class="ben-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></div>
+        <div>
+          <h3>Read it anywhere, keep it forever</h3>
+          <p>The PDF works on any device — phone, tablet, laptop — and you can print any page you want. Plus, you get free updates to this edition for life.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="preview" class="prev-sec">
+  <div class="wrap">
+    <div class="label">Recipe Preview</div>
+    <h2>Here's a taste of what's inside.</h2>
+    <p class="sub">Every recipe in the book follows the same clean, easy-to-follow format.</p>
+    <div class="prev-grid">
+      <div class="rcard">
+        <div class="rcard-img">
+          <svg width="72" height="72" viewBox="0 0 72 72" fill="none"><circle cx="36" cy="36" r="30" stroke="#fff" stroke-width="1.5" opacity=".5"/><ellipse cx="36" cy="38" rx="18" ry="12" stroke="#fff" stroke-width="1.5" opacity=".4"/><circle cx="30" cy="36" r="3" stroke="#fff" opacity=".3"/><circle cx="42" cy="36" r="3" stroke="#fff" opacity=".3"/><circle cx="36" cy="42" r="2" stroke="#fff" opacity=".3"/></svg>
+          <span class="tag">Sample Recipe</span>
+        </div>
+        <div class="rcard-body">
+          <h3>One-Pan Garlic Chicken with Roasted Vegetables</h3>
+          <div class="rcard-meta">
+            <span>⏱ 35 min</span>
+            <span>🍽 4 servings</span>
+            <span>📖 Chapter 3: Dinners</span>
+          </div>
+          <p class="rcard-desc">Juicy chicken thighs roasted on a bed of seasonal vegetables with garlic, olive oil, and fresh herbs. One pan, minimal cleanup, maximum flavor. A perfect weeknight go-to.</p>
+          <div class="tags">
+            <span>Beginner-Friendly</span>
+            <span>One-Pan</span>
+            <span>Meal Prep</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-size:20px;color:var(--ink);margin-bottom:20px">Every recipe includes</h3>
+        <ul class="inc-list">
+          <li>Full ingredient list (US &amp; metric measurements)</li>
+          <li>Numbered step-by-step instructions</li>
+          <li>Prep time and cook time</li>
+          <li>Number of servings</li>
+          <li>Skill level and technique notes</li>
+          <li>Variations and substitutions</li>
+          <li>Chef tips to improve your cooking</li>
+        </ul>
+        <a class="btn" href="#buy" style="margin-top:24px">Get All 100 Recipes — $29</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap tc">
+    <div class="label">Product Details</div>
+    <h2>What you're getting.</h2>
+    <p class="sub" style="margin:0 auto 32px">A digital PDF cookbook — no physical book is shipped.</p>
+    <div class="sp-row">
+      <div class="sp"><div class="sp-l">Format</div><div class="sp-v">PDF</div></div>
+      <div class="sp"><div class="sp-l">Pages</div><div class="sp-v">180+</div></div>
+      <div class="sp"><div class="sp-l">Language</div><div class="sp-v">English</div></div>
+      <div class="sp"><div class="sp-l">Measurements</div><div class="sp-v">US &amp; Metric</div></div>
+      <div class="sp"><div class="sp-l">Compatible With</div><div class="sp-v">Phone · Tablet · PC</div></div>
+      <div class="sp"><div class="sp-l">Delivery</div><div class="sp-v">Instant by Email</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="how" style="background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap tc">
+    <div class="label">How It Works</div>
+    <h2>Three steps. That's it.</h2>
+    <p class="sub" style="margin:0 auto 40px">You'll be browsing recipes within minutes of purchasing.</p>
+    <div class="st-grid">
+      <div class="st">
+        <h4>Checkout</h4>
+        <p>Pay securely with any major credit or debit card through Stripe. No account needed — just your email and card.</p>
+      </div>
+      <div class="st">
+        <h4>Check your inbox</h4>
+        <p>Your download link arrives by email within minutes. Didn't get it? Check spam, or write to us and we'll resend it right away.</p>
+      </div>
+      <div class="st">
+        <h4>Download &amp; start cooking</h4>
+        <p>Open the PDF on any device. Print it, save it to your tablet, or read it on your phone. The link stays active for 30 days.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="buy" class="buy-sec">
+  <div class="wrap">
+    <div class="buy-box">
+      <div class="label">Get Your Copy</div>
+      <h2 style="margin-bottom:4px">100 Everyday Recipes</h2>
+      <div class="buy-price">$29<small>.00 USD</small></div>
+      <div class="buy-note">One-time payment · No subscription · Taxes calculated at checkout</div>
+      <ul class="buy-list">
+        <li>100 recipes across 5 chapters</li>
+        <li>Step-by-step instructions with technique tips</li>
+        <li>Shopping lists &amp; pantry guide</li>
+        <li>Variations and substitutions for every recipe</li>
+        <li>Instant PDF download by email</li>
+        <li>Free lifetime updates</li>
+      </ul>
+      <!-- REPLACE href with your Stripe Payment Link -->
+      <a class="btn buy-btn" href="[STRIPE-PAYMENT-LINK]">Buy Now — $29.00</a>
+      <p class="buy-fine">Payments are processed securely by Stripe. We never see or store your card details. By purchasing you agree to our <a href="#" onclick="openModal('terms');return false">Terms of Service</a> and <a href="#" onclick="openModal('refunds');return false">Refund Policy</a>.</p>
+      <div class="gar">
+        <div class="gar-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <div>
+          <h4>14-Day Money-Back Guarantee</h4>
+          <p>Not happy with the book? Email us within 14 days for a full refund. No questions asked.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap tc">
+    <div class="label">FAQ</div>
+    <h2>Got questions? We've got answers.</h2>
+    <p class="sub" style="margin:0 auto 40px">If you don't see your question here, feel free to <a href="#contact">get in touch</a>.</p>
+  </div>
+  <div class="wrap">
+    <div class="faq-wrap">
+      <details><summary>Is this a physical book that gets shipped to me?</summary><p>No — this is a digital cookbook in PDF format. After purchase, you receive a download link by email. No physical item is shipped, so there are no shipping costs or wait times.</p></details>
+      <details><summary>How quickly will I receive it?</summary><p>Immediately. The download link is sent to your email right after payment — it usually arrives within 2–5 minutes. If you don't see it, check your spam folder or contact us at digital@brightcompassllc.com and we'll resend it within 1 business day.</p></details>
+      <details><summary>What devices can I use to read it?</summary><p>Any device that opens PDF files: your phone, tablet, laptop, or desktop computer. You can also print the whole book or individual recipes if you prefer having it on paper.</p></details>
+      <details><summary>Will I be charged again later?</summary><p>No. This is a one-time payment of $29.00 USD. There are no subscriptions, hidden fees, or recurring charges of any kind. You pay once and the book is yours.</p></details>
+      <details><summary>What if I don't like it?</summary><p>We offer a 14-day money-back guarantee, no questions asked. Just email us your order number and we'll process your refund. See our <a href="#" onclick="openModal('refunds');return false">Refund Policy</a> for details.</p></details>
+      <details><summary>Do I need cooking experience?</summary><p>Not at all. The book is designed for beginners and self-taught home cooks. Every recipe has clear, numbered steps and uses everyday ingredients you can find at any grocery store. You'll pick up techniques as you go.</p></details>
+      <details><summary>Who is this book for?</summary><p>Anyone who wants to learn to cook practical, everyday meals — whether you're a college student, a busy professional, a parent, or someone who's just tired of ordering takeout. If you can follow simple instructions, you can cook from this book.</p></details>
+      <details><summary>What kind of recipes are included?</summary><p>Everyday meals: breakfasts you can make before work, lunches that pack well, satisfying dinners, easy snacks, and simple desserts. The focus is on practical food you'll actually want to eat and make again, not restaurant-style dishes that require 20 ingredients.</p></details>
+      <details><summary>Can I print the recipes?</summary><p>Yes. The PDF is fully printable. You can print the whole book or just the recipes you use most. Many people print a few pages at a time and keep them in the kitchen.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="label">Support</div>
+    <h2>Need help? Reach out.</h2>
+    <p class="sub">Whether it's a question about the book, a download issue, or a refund request — we typically respond within 1 business day.</p>
+    <div class="cnt-grid">
+      <div class="cnt-info">
+        <p><strong>Email</strong><br><a href="mailto:digital@brightcompassllc.com">digital@brightcompassllc.com</a></p>
+        <p><strong>Support hours</strong><br>Monday – Friday, 9:00 AM – 6:00 PM (ET)</p>
+        <p style="margin-top:24px"><strong>Company</strong><br>Bright Compass LLC<br>1057 NW 136th Ave<br>Miami, FL 33182<br>United States</p>
+      </div>
+      <form id="cform">
+        <label for="fn">Your name</label>
+        <input id="fn" required placeholder="Jane Smith">
+        <label for="fe">Email address</label>
+        <input id="fe" type="email" required placeholder="jane@example.com">
+        <label for="ft">Topic</label>
+        <select id="ft">
+          <option>Question before purchase</option>
+          <option>I didn't receive my download</option>
+          <option>Refund request</option>
+          <option>Other</option>
+        </select>
+        <label for="fm">Message</label>
+        <textarea id="fm" required placeholder="How can we help you?"></textarea>
+        <button class="btn" type="submit">Send Message</button>
+        <p style="font-size:11px;color:var(--muted);margin-top:8px">This opens your default email app with your message ready to send.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ft-grid">
+      <div>
+        <h5>Bright Compass LLC</h5>
+        <p>1057 NW 136th Ave<br>Miami, FL 33182<br>United States</p>
+        <p style="margin-top:8px"><a href="mailto:digital@brightcompassllc.com">digital@brightcompassllc.com</a></p>
+      </div>
+      <div>
+        <h5>Product</h5>
+        <ul>
+          <li><a href="#inside">What's Inside</a></li>
+          <li><a href="#benefits">Why This Book</a></li>
+          <li><a href="#buy">Buy — $29</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Legal</h5>
+        <ul>
+          <li><a href="#" onclick="openModal('terms');return false">Terms of Service</a></li>
+          <li><a href="#" onclick="openModal('refunds');return false">Refund &amp; Cancellation Policy</a></li>
+          <li><a href="#" onclick="openModal('delivery');return false">Delivery Policy</a></li>
+          <li><a href="#" onclick="openModal('privacy');return false">Privacy Policy</a></li>
+          <li><a href="#" onclick="openModal('legal');return false">Legal &amp; Export Restrictions</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">© <span id="yr">2026</span> Bright Compass LLC. All rights reserved. All prices in US dollars (USD).</div>
+  </div>
+</footer>
+
+<!-- POLICY MODALS -->
+
+<div class="modal-overlay" id="modal-terms">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('terms')" aria-label="Close">✕</button>
+    <h2>Terms of Service</h2>
+    <p class="eff">Effective date: November 26, 2026</p>
+    <p>These Terms govern your use of brightcompassllc.com and your purchase of products from Bright Compass LLC ("we", "us", "our"), a limited liability company organized in the State of Florida, United States. By purchasing or using our products, you agree to these Terms.</p>
+    <h3>1. Product</h3>
+    <p>"100 Everyday Recipes for Home Cooks" is a digital cookbook in PDF format. Its contents are described on the product page. No physical goods are shipped.</p>
+    <h3>2. Price &amp; Payment</h3>
+    <p>The price is USD 29.00, charged once. Applicable taxes (if any) are calculated at checkout. All payments are processed by Stripe, Inc. There are no subscriptions, free trials, or recurring charges of any kind.</p>
+    <h3>3. Promotions</h3>
+    <p>If we offer a discount code or promotional price, it applies only during the stated period, cannot be combined with other offers, and does not apply retroactively to past purchases.</p>
+    <h3>4. License</h3>
+    <p>Upon purchase you receive a personal, non-exclusive, non-transferable license to download, read, and print the cookbook for your own personal, non-commercial use. You may not resell, share publicly, sublicense, or redistribute the file in whole or in part.</p>
+    <h3>5. Disclaimer</h3>
+    <p>The content of this cookbook is for general informational and educational purposes only. Recipes and cooking instructions are provided as-is. The reader is responsible for following safe food-handling practices.</p>
+    <h3>6. Limitation of Liability</h3>
+    <p>To the maximum extent permitted by applicable law, our total aggregate liability in connection with any purchase shall not exceed the amount you paid for it.</p>
+    <h3>7. Governing Law</h3>
+    <p>These Terms are governed by and construed in accordance with the laws of the State of Florida, United States, without regard to conflict-of-law principles.</p>
+    <h3>8. Contact</h3>
+    <p>Bright Compass LLC · 1057 NW 136th Ave, Miami, FL 33182, United States · <a href="mailto:digital@brightcompassllc.com">digital@brightcompassllc.com</a></p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-refunds">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('refunds')" aria-label="Close">✕</button>
+    <h2>Refund &amp; Cancellation Policy</h2>
+    <p class="eff">Effective date: November 26, 2026</p>
+    <h3>14-Day Money-Back Guarantee</h3>
+    <p>If you are not satisfied with the cookbook for any reason, you may request a full refund within 14 calendar days of purchase. No questions asked. Files that are damaged or cannot be opened are always eligible for a replacement or a full refund regardless of timing.</p>
+    <h3>How to Request a Refund</h3>
+    <p>Send an email to <a href="mailto:digital@brightcompassllc.com">digital@brightcompassllc.com</a> with the email address you used at checkout and your order or receipt number. We will respond within 2 business days. Approved refunds are issued to the original payment method and typically appear within 5–10 business days, depending on your bank or card issuer.</p>
+    <h3>Cancellations</h3>
+    <p>This is a one-time purchase with no recurring subscription. There is nothing to cancel after payment, and you will never be charged again. If you paid by mistake, please contact us and we will process a refund under the guarantee above.</p>
+    <h3>After 14 Days</h3>
+    <p>Refund requests received after the 14-day window are not eligible for a refund, except where required by applicable law or in cases where the file is defective.</p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-delivery">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('delivery')" aria-label="Close">✕</button>
+    <h2>Delivery Policy</h2>
+    <p class="eff">Effective date: November 26, 2026</p>
+    <p>This product is delivered exclusively in digital format. After a successful payment, an email containing a download link is sent to the email address provided at checkout. This email is typically delivered within 2–5 minutes of purchase.</p>
+    <p>The download link remains active for 30 days. If the link expires, contact us and we will send a new one at no additional cost.</p>
+    <p>Because this is a digital product, no physical item is shipped. There are no shipping fees, customs charges, or returns of physical goods.</p>
+    <p>If you have not received your download email within 24 hours of purchase, please check your spam or junk folder. If the email is not there, contact <a href="mailto:digital@brightcompassllc.com">digital@brightcompassllc.com</a> and we will resend it within 1 business day.</p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-privacy">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('privacy')" aria-label="Close">✕</button>
+    <h2>Privacy Policy</h2>
+    <p class="eff">Effective date: November 26, 2026</p>
+    <h3>Information We Collect</h3>
+    <p>When you make a purchase we collect: your name, email address, and billing country. When you contact us, we collect the contents of your message. We also automatically collect basic technical data such as your IP address and browser type. Payment card details are collected and processed directly by Stripe, Inc. — we never see, access, or store your full card number.</p>
+    <h3>How We Use Your Information</h3>
+    <p>We use your information to: deliver your purchase and send receipts, provide customer support and process refunds, send product updates (corrections or additions to the cookbook), prevent fraud, and comply with legal and tax obligations. We will only send marketing emails if you explicitly opt in, and every email we send includes a one-click unsubscribe link.</p>
+    <h3>Third-Party Sharing</h3>
+    <p>We do not sell, trade, or rent your personal information to anyone. We share data only with the service providers necessary to operate our business (Stripe for payment processing, and our email and hosting providers), and when required by law.</p>
+    <h3>Data Security &amp; Retention</h3>
+    <p>All data transmitted through this website is encrypted via HTTPS/TLS. We retain purchase records for as long as required by accounting and tax regulations, and other personal data only for as long as it is needed for the purposes described above.</p>
+    <h3>Your Rights</h3>
+    <p>You may request access to, correction of, or deletion of your personal data at any time by emailing <a href="mailto:digital@brightcompassllc.com">digital@brightcompassllc.com</a>.</p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-legal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('legal')" aria-label="Close">✕</button>
+    <h2>Legal &amp; Export Restrictions</h2>
+    <p>Bright Compass LLC complies with all applicable United States laws, including economic sanctions programs administered by the U.S. Department of the Treasury's Office of Foreign Assets Control (OFAC).</p>
+    <p>We are unable to process sales to individuals or entities listed on U.S. restricted-party lists, or to customers located in countries or regions subject to comprehensive U.S. sanctions. We reserve the right to cancel and refund any order that would violate these regulations.</p>
+    <p>The cookbook is a digital informational product. It contains no restricted technology and is subject to no additional export restrictions beyond those described above.</p>
+  </div>
+</div>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+document.getElementById('cform').addEventListener('submit',function(e){
+  e.preventDefault();
+  var n=document.getElementById('fn').value,em=document.getElementById('fe').value,
+      t=document.getElementById('ft').value,m=document.getElementById('fm').value;
+  window.location.href='mailto:digital@brightcompassllc.com?subject='+encodeURIComponent(t)+'&body='+encodeURIComponent(m+'\n\n— '+n+' ('+em+')');
+});
+function openModal(id){document.getElementById('modal-'+id).classList.add('active');document.body.style.overflow='hidden'}
+function closeModal(id){document.getElementById('modal-'+id).classList.remove('active');document.body.style.overflow=''}
+document.querySelectorAll('.modal-overlay').forEach(function(el){
+  el.addEventListener('click',function(e){if(e.target===el){el.classList.remove('active');document.body.style.overflow=''}});
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){document.querySelectorAll('.modal-overlay.active').forEach(function(el){el.classList.remove('active')});document.body.style.overflow=''}
+});
+</script>
+</body>
+</html>
